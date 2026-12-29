@@ -6,3 +6,34 @@
   background-position: center;
   background-repeat: no-repeat;
 }
+.product-image img {
+  cursor: zoom-in;
+}
+
+.image-zoom-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0,0,0,0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.image-zoom-overlay img {
+  max-width: 95%;
+  max-height: 90vh;
+  object-fit: contain;
+  cursor: zoom-out;
+}
+
+.image-zoom-close {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  background: transparent;
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
