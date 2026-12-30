@@ -25,11 +25,15 @@ body {
   margin: 0;
 }
 
-button, input, textarea, select {
+button,
+input,
+textarea,
+select {
   font: inherit;
 }
 
-button, a {
+button,
+a {
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -130,7 +134,9 @@ button {
   gap: 24px;
 }
 
-.admin-link, .bag-btn, .icon-btn {
+.admin-link,
+.bag-btn,
+.icon-btn {
   border: 0;
   background: none;
   display: flex;
@@ -465,6 +471,19 @@ button {
   color: #d6b46b;
 }
 
+/* PROPRIETOR NAME */
+
+.about-contact-details .proprietor {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 12px 0;
+}
+
+.about-contact-details .proprietor strong {
+  color: #d6b46b;
+}
+
 /* CONTACT */
 
 .contact-strip {
@@ -689,6 +708,8 @@ footer small {
   border: 0;
   color: #999;
 }
+
+/* CART TOTAL */
 
 .cart-total {
   display: flex;
