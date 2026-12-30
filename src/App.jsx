@@ -3,11 +3,14 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   Search, ShoppingBag, Menu, X, Plus, Minus, Trash2, ShieldCheck,
   Package, LayoutDashboard, LogOut, Pencil, ImagePlus, CheckCircle2,
-  AlertCircle, ArrowRight, MessageCircle, SlidersHorizontal
+  AlertCircle, ArrowRight, MessageCircle, SlidersHorizontal, MapPin, Phone
 } from 'lucide-react';
 import { isSupabaseConfigured, supabase, whatsappNumber } from './supabase';
 
 const money = n => `৳${Number(n || 0).toLocaleString('en-BD')}`;
+
+const CONTACT_NUMBERS = ['01819-688598', '01748-958549'];
+const CONTACT_ADDRESS = 'Main Road, Uttar Bazar, Basurhat, Companiganj, Noakhali, Bangladesh';
 
 const demoProducts = [
   { id:'sample-1', name:'Premium Everyday Collection', category:'Fashion', price:1250, description:'A refined everyday essential with a clean, premium finish.', image_url:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85', featured:true },
@@ -379,9 +382,21 @@ Total: ${money(total)}${orderId?`\nOrder ID: ${orderId}`:''}`;
       <section className="statement" id="about">
         <div className="statement-mark">RT</div>
         <div>
-          <div className="eyebrow">OUR PROMISE</div>
+          <div className="eyebrow">ABOUT US</div>
           <h2>Good choices.<br/><em>Honest value.</em></h2>
-          <p>At RAHAT TRADER'S, our goal is simple: make it easier to find products you love, with friendly service and a smooth ordering experience.</p>
+          <p>At RAHAT TRADER'S, our goal is simple: provide quality products, honest value and friendly customer service. We are here to make your shopping experience easy and comfortable.</p>
+          <div className="about-contact-details">
+            <h3>Contact Information</h3>
+            <p><MapPin size={17}/> {CONTACT_ADDRESS}</p>
+            {CONTACT_NUMBERS.map(number => (
+              <p key={number}>
+                <Phone size={17}/>
+                <a href={`tel:+88${number.replace(/-/g, '').replace(/^0/, '')}`}>
+                  {number}
+                </a>
+              </p>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -389,11 +404,16 @@ Total: ${money(total)}${orderId?`\nOrder ID: ${orderId}`:''}`;
         <div>
           <div className="eyebrow">NEED A HAND?</div>
           <h2>We're just a message away.</h2>
-          <p>Have a question about a product or your order? Get in touch on WhatsApp.</p>
+          <p>Call us if you have a question about a product or your order.</p>
+          <div className="contact-phone-list">
+            {CONTACT_NUMBERS.map(number => (
+              <a key={number} href={`tel:+88${number.replace(/-/g, '').replace(/^0/, '')}`}>
+                <Phone size={16}/> {number}
+              </a>
+            ))}
+          </div>
+          <p className="contact-address"><MapPin size={16}/> {CONTACT_ADDRESS}</p>
         </div>
-        <a className="gold-btn" href={whatsappNumber?`https://wa.me/${whatsappNumber}`:'#'} target="_blank" rel="noreferrer">
-          <MessageCircle size={17}/> CHAT ON WHATSAPP
-        </a>
       </section>
     </main>
 
